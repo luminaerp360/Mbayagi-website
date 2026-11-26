@@ -54,8 +54,6 @@ export const PROFILE_INFO = {
   phoneRaw: '+254703177333',
   whatsappNumber: '254703177333',
   socialHandle: '@mbayagi',
-  emceePdfUrl: '/assets/aistudio/Emcee_Profile_dbc3767a.pdf',
-  actorPdfUrl: '/assets/aistudio/Actor_s_Profile__1__fdad9231.pdf',
   emceeBio:
     'Mbayagi Kevin is a professional emcee with over nine years of experience hosting weddings, corporate functions, and special events across Kenya. Known for his charisma, adaptability, and commanding presence, Mbayagi brings unmatched energy, class, and style to every stage he steps on. His unique ability to connect with diverse audiences and keep events flowing seamlessly has made him a trusted host for both intimate gatherings and high-profile functions. With every microphone he holds, Mbayagi is committed to creating unforgettable moments.',
   vision:
