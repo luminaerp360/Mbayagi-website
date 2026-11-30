@@ -46,54 +46,68 @@ import { BookingSection } from './components/BookingSection';
 
 type PageId = 'home' | 'emcee' | 'acting' | 'portfolio' | 'clients' | 'booking';
 
-const HERO_SPOTLIGHTS = [
+const HERO_SPOTLIGHTS: {
+  src: string;
+  label: string;
+  context: string;
+  category: string;
+  objectPosition?: string;
+}[] = [
   {
     src: '/assets/aistudio/WhatsApp_Image_2026-11-25_at_12.46.53_c93c63aa.jpeg',
     label: 'VIP Luxury Garden Wedding Reception',
     context: 'Cream Double-Breasted Peak-Lapel Tailored Suit',
     category: 'Wedding Hosting',
+    objectPosition: 'center 15%',
   },
   {
     src: '/assets/aistudio/WhatsApp_Image_2026-11-25_at_12.46.53__3__85da437c.jpeg',
     label: 'Eldoret City Innovation Week 2025',
     context: 'Executive Plenary & Keynote Moderation',
     category: 'Corporate Summit',
+    objectPosition: 'center 15%',
   },
   {
     src: '/assets/aistudio/WhatsApp_Image_2026-11-25_at_12.46.54_aba96f86.jpeg',
     label: 'Floral Arch Luxury Ceremony Hosting',
     context: 'Classic Black Double-Breasted Suit & Wireless Headset',
     category: 'Garden Ceremony',
+    objectPosition: 'center 32%',
   },
   {
     src: '/assets/aistudio/WhatsApp_Image_2026-11-25_at_12.46.55_f870a2a2.jpeg',
     label: 'Main Arena Concert & Gala Stage',
     context: 'Commanding Thousands Under Stage Spotlight Beams',
     category: 'Concert & Arena',
+    objectPosition: 'center 35%',
   },
   {
     src: '/assets/aistudio/WhatsApp_Image_2026-11-25_at_12.46.52_0ff76826.jpeg',
     label: 'BodyFuel Championship Main Arena',
     context: 'Sage Green Ensemble Under Arena Visuals',
     category: 'Championship Gala',
+    objectPosition: 'center 20%',
   },
   {
     src: '/assets/aistudio/WhatsApp_Image_2026-11-25_at_12.46.51__3__66811a99.jpeg',
     label: 'Red Carpet Arrival & Reception Pacing',
     context: 'Charcoal Mandarin-Collar Luxury Suit',
     category: 'Red Carpet Host',
+    objectPosition: 'center 15%',
   },
   {
     src: '/assets/aistudio/WhatsApp_Image_2026-11-25_at_12.46.51__2__49809523.jpeg',
     label: 'Choreographed Grand Reception Entrance',
     context: 'Stone-Beige Double-Breasted Suit',
     category: 'Celebration Flow',
+    objectPosition: 'center 20%',
   },
   {
     src: '/assets/aistudio/WhatsApp_Image_2026-11-25_at_12.46.51_b46679da.jpeg',
     label: 'Official Stage & Screen Portrait',
     context: 'Sharp Editorial Profile & Sartorial Poise',
     category: 'Stage & Screen',
+    objectPosition: 'center 10%',
   },
 ];
 
@@ -533,14 +547,14 @@ export default function App() {
         {activePage === 'home' && (
           <div>
             {/* HERO SECTION WITH FAST-PACED ROTATING PHOTOS */}
-            <section className="relative pt-6 pb-12 sm:pt-10 sm:pb-16 md:pt-14 md:pb-20 overflow-hidden bg-gradient-to-b from-[#F5EFE4] via-[#FAF7F2] to-[#FAF7F2]">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <section className="relative pt-0 pb-12 sm:pt-0 sm:pb-16 lg:pt-14 lg:pb-20 overflow-hidden bg-gradient-to-b from-[#F5EFE4] via-[#FAF7F2] to-[#FAF7F2]">
+              <div className="max-w-7xl mx-auto px-0 lg:px-6">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
                   
-                  {/* PHOTO SHOWCASE: ORDER 1 ON MOBILE (COMES BEFORE CONTENT), ORDER 2 ON DESKTOP */}
+                  {/* PHOTO SHOWCASE: ORDER 1 ON MOBILE (COVERS THE PAGE), ORDER 2 ON DESKTOP */}
                   <div className="order-1 lg:order-2 lg:col-span-6 w-full reveal-right">
                     <div
-                      className="relative max-w-[420px] sm:max-w-md lg:max-w-none mx-auto rounded-3xl overflow-hidden bg-[#141211] border-2 border-[#D4AF37]/50 shadow-xl sm:shadow-2xl aspect-[4/5] sm:aspect-[1/1] lg:aspect-[4/5] group"
+                      className="relative w-full rounded-none lg:rounded-3xl overflow-hidden bg-[#141211] border-b lg:border-2 border-[#D4AF37]/40 lg:border-[#D4AF37]/50 shadow-md lg:shadow-2xl h-[70vh] sm:h-[75vh] min-h-[480px] max-h-[720px] lg:h-auto lg:min-h-0 lg:max-h-none lg:aspect-[4/5] group"
                       onMouseEnter={() => setIsAutoPlaying(false)}
                       onMouseLeave={() => setIsAutoPlaying(true)}
                     >
@@ -550,7 +564,8 @@ export default function App() {
                           <ResilientImage
                             src={HERO_SPOTLIGHTS[prevHeroIndex].src}
                             alt={HERO_SPOTLIGHTS[prevHeroIndex].label}
-                            className="w-full h-full object-cover object-top"
+                            className="w-full h-full object-cover"
+                            style={{ objectPosition: HERO_SPOTLIGHTS[prevHeroIndex].objectPosition || 'center 20%' }}
                           />
                         </div>
                       )}
@@ -563,7 +578,8 @@ export default function App() {
                         <ResilientImage
                           src={HERO_SPOTLIGHTS[heroIndex].src}
                           alt={HERO_SPOTLIGHTS[heroIndex].label}
-                          className="w-full h-full object-cover object-top"
+                          className="w-full h-full object-cover"
+                          style={{ objectPosition: HERO_SPOTLIGHTS[heroIndex].objectPosition || 'center 20%' }}
                         />
                       </div>
 
@@ -661,7 +677,7 @@ export default function App() {
                   </div>
 
                   {/* EDITORIAL CONTENT: ORDER 2 ON MOBILE (BELOW IMAGE), ORDER 1 ON DESKTOP */}
-                  <div className="order-2 lg:order-1 lg:col-span-6 space-y-5 reveal-left flex flex-col items-center text-center lg:items-start lg:text-left">
+                  <div className="order-2 lg:order-1 lg:col-span-6 px-4 sm:px-6 lg:px-0 space-y-5 reveal-left flex flex-col items-center text-center lg:items-start lg:text-left">
                     {/* Category Pill */}
                     <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E8DEC8] text-xs font-semibold text-[#7A1C24] shadow-2xs">
                       <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
